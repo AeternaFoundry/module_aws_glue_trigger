@@ -53,5 +53,14 @@ resource "aws_glue_trigger" "glue_triggers" {
       logical = predicate.value.logical
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

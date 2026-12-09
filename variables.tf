@@ -32,6 +32,10 @@ Optional:
             - logical_operator (optional)
             - state (optional)
         - logical (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -68,6 +72,11 @@ EOT
         state            = optional(string)
       }))
       logical = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
